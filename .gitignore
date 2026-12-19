@@ -1,0 +1,15 @@
+# R session files
+.Rhistory
+.RData
+.Rproj.user/
+.Ruserdata
+
+# Deployment records
+rsconnect/
+
+# macOS
+.DS_Store
+__MACOSX/
+
+# Local outputs
+*_R_output*/
