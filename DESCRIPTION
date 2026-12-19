@@ -1,0 +1,43 @@
+Package: PathwayStageRWeb
+Type: Shiny
+Title: PathwayStageR Web Application
+Version: 1.0.0
+Authors@R: c(
+    person("Yubing", "Liu", role = "aut"),
+    person("Bo", "Ning", role = "aut"),
+    person("Jia", "Fan", role = c("aut", "cre"), email = "jfan5@tulane.edu"))
+Description: A Shiny web application for multi-group IPA and Reactome pathway analysis.
+License: MIT
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports:
+    shiny,
+    base64enc,
+    bslib,
+    DT,
+    ggplot2,
+    ragg,
+    zip,
+    callr,
+    magick,
+    png,
+    readxl,
+    readr,
+    dplyr,
+    stringr,
+    purrr,
+    tidyr,
+    openxlsx,
+    scales,
+    patchwork,
+    svglite,
+    officer,
+    stringdist,
+    tibble,
+    qpdf,
+    httr,
+    jsonlite,
+    ggforce,
+    showtext,
+    sysfonts,
+    systemfonts
