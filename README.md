@@ -189,7 +189,7 @@ FinalScore = wE*E + wS*S + wA*A + wP*P      (default wE = wS = wA = 50/3, wP = 5
 | Component | Definition (each scaled 0–1) |
 |---|---|
 | **E** effect size | \|log2FC\| / 95th percentile of \|log2FC\| in the comparison, capped at 1 |
-| **S** significance | −log10(p) / 4, capped at 1 (p <= 0.0001 scores 1) |
+| **S** significance | −log10(p) / 4, capped at 1 (0 <= p <= 0.0001 scores 1; a p value of 0, e.g. an underflowed adjusted p, scores 1) |
 | **A** abundance | global abundance rank, higher abundance closer to 1 |
 | **P** pathway representation | max over the molecule's categories of √(CategoryScore × ProteinCoverageRank) (see below) |
 

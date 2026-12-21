@@ -20,7 +20,7 @@ authors:
     affiliation: "Department of Biochemistry and Molecular Biology, Tulane University, New Orleans, LA, USA; Center for Cellular and Molecular Diagnostics, Tulane University School of Medicine, New Orleans, LA, USA"
     # orcid: "https://orcid.org/0000-0000-0000-0000"   # optional: add ORCIDs for any author
 version: "1.0.0"
-date-released: "2026-12-18"
+date-released: "2026-12-21"
 license: MIT
 repository-code: "https://github.com/FanLab2019/PathwayStageR"
 url: "https://connect.posit.cloud/fanlab/content/01a289fc-19e7-5f15-b812-9a4e6c393965"

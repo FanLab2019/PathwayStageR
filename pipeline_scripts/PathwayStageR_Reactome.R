@@ -358,6 +358,19 @@ psr_numeric <- function(x, column = "numeric evidence") {
 }
 
 # Raw p-values are valid only in (0, 1]; 0 and out-of-range values become NA (not "highly significant").
+# Molecular (gene/protein) p-values may be 0, e.g. an adjusted p that underflowed in DESeq2:
+# 0 is kept and scored as maximally significant (S = 1); values below 0 or above 1 become NA.
+psr_molecular_p_value <- function(x, column = "p-value") {
+  v <- psr_numeric(x, column)
+  bad <- !is.na(v) & (v < 0 | v > 1)
+  if (any(bad)) message("Invalid p-values (outside [0,1]) in ", column, ": ", sum(bad),
+                        "; treated as NA.")
+  n_zero <- sum(!is.na(v) & v == 0)
+  if (n_zero > 0) message("p-values equal to 0 in ", column, ": ", n_zero, "; scored as S = 1.")
+  v[bad] <- NA_real_
+  v
+}
+
 psr_p_value <- function(x, column = "p-value") {
   v <- psr_numeric(x, column)
   bad <- !is.na(v) & (v <= 0 | v > 1)
@@ -1393,7 +1406,7 @@ run_reactome_pipeline <- function(input_mode) {
         p_col <- names(dat)[p_pos[match(effect_groups[i], p_groups)]]
         tibble(Protein = ids, Comparison = effect_groups[i],
                log2FC = psr_numeric(dat[[effect_col]], effect_col),
-               raw_p_value = psr_p_value(dat[[p_col]], p_col),
+               raw_p_value = psr_molecular_p_value(dat[[p_col]], p_col),
                effect_source_column = effect_col, p_source_column = p_col)
       }) %>%
         group_by(Protein, Comparison) %>%
@@ -1950,8 +1963,8 @@ run_reactome_pipeline <- function(input_mode) {
       Formula = c(
         paste0("E_contribution + S_contribution + A_contribution + P_contribution = ",
                paste0(signif(SCORE_WEIGHTS, 6), "*", names(SCORE_WEIGHTS), collapse = " + "), " (maximum 100)"),
-        "min(|log2FC|, Q95_abs_log2FC) / Q95_abs_log2FC; Q95 from all IDs with valid log2FC and p (0 < p <= 1) in that comparison",
-        paste0("min(-log10(P_value), ", P_SCORE_CAP, ") / ", P_SCORE_CAP, "; p = 0 and other invalid values are NA"),
+        "min(|log2FC|, Q95_abs_log2FC) / Q95_abs_log2FC; Q95 from all IDs with valid log2FC and p (0 <= p <= 1) in that comparison",
+        paste0("min(-log10(P_value), ", P_SCORE_CAP, ") / ", P_SCORE_CAP, "; p = 0 gives S = 1; p < 0, p > 1 and missing values are NA"),
         "(Abundance_rank_total - Abundance_rank) / (Abundance_rank_total - 1); global descending rank of median abundance",
         "max over matched categories of sqrt(CategoryScore * P_coverage_rank); 0 without a significant pathway link",
         "(D_rank * S_rank * P_rank)^(1/3), ranked among categories within the comparison",

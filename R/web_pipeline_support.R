@@ -89,7 +89,7 @@ write_query_bundle <- function(a) {
     dplyr::left_join(recovered, by = c("Protein", "Comparison")) %>%
     dplyr::mutate(
       In_Candidate_Universe = !is.na(Complete_saved),
-      valid_p = is.finite(P_value) & P_value > 0 & P_value <= 1,
+      valid_p = is.finite(P_value) & P_value >= 0 & P_value <= 1,
       E_new = dplyr::case_when(!is.finite(log2FC) | !valid_p ~ NA_real_,
                                Q95_abs_log2FC > 0 ~ pmin(abs(log2FC), Q95_abs_log2FC) / Q95_abs_log2FC,
                                Q95_abs_log2FC == 0 & log2FC == 0 ~ 0),

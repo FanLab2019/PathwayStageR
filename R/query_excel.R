@@ -209,7 +209,7 @@ export_query_excel <- function(bundle, result, path) {
   method <- data.frame(Setting=c("Final_score","Scoring scope","P_score_cap","E(p)","S(p)","A(p)","P(p)","Q95","Reference population","Editing","Legacy inputs",paste(names(weights), "weight (%)")),
     Value=c("E weight × E + S weight × S + A weight × A + P weight × P", "Original candidates retain reference scores; other uploaded proteins receive E/S/A with P=0; no final-score ranking",
       as.character(if (is.null(bundle$p_score_cap)) 4 else bundle$p_score_cap),
-      "MIN(ABS(log2FC), comparison Q95) / comparison Q95", "MIN(-LOG10(P_value), P_score_cap) / P_score_cap; P must be in (0, 1]",
+      "MIN(ABS(log2FC), comparison Q95) / comparison Q95", "MIN(-LOG10(P_value), P_score_cap) / P_score_cap; P must be in [0, 1]; P = 0 scores 1",
       "(N - abundance rank)/(N - 1); N=1 gives 1", "MAX over categories of SQRT(category score * protein coverage rank); zero if no context",
       "Saved Q95 of absolute log2FC across all valid unique IDs in that comparison; fixed when editing query FC/P",
       "Comparison-wide Q95 remains the common scale; supplemental proteins do not change candidate scores or Top-N selection",

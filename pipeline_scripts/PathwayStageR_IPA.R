@@ -472,11 +472,14 @@ to_numeric <- function(x, column = "numeric evidence") {
   v
 }
 
-# Raw p-values must lie in (0, 1]; anything else (including 0) is treated as missing.
+# Molecular p-values must lie in [0, 1]. A p-value of 0 (e.g. an adjusted p that underflowed in
+# DESeq2) is kept and scored as maximally significant (S = 1); values below 0 or above 1 are missing.
 to_p_value <- function(x, column = "p-value") {
   v <- to_numeric(x, column)
-  bad <- !is.na(v) & (v <= 0 | v > 1)
-  if (any(bad)) message("Invalid p-values (outside (0,1]) in ", column, ": ", sum(bad), "; treated as NA.")
+  bad <- !is.na(v) & (v < 0 | v > 1)
+  if (any(bad)) message("Invalid p-values (outside [0,1]) in ", column, ": ", sum(bad), "; treated as NA.")
+  n_zero <- sum(!is.na(v) & v == 0)
+  if (n_zero > 0) message("p-values equal to 0 in ", column, ": ", n_zero, "; scored as S = 1.")
   v[bad] <- NA_real_
   v
 }
@@ -1983,7 +1986,7 @@ run_candidate_scoring <- function() {
               Pathways = paste(sort(unique(paste(Database, Pathway, sep = ": "))), collapse = "; "), .groups = "drop")
 
   # 6.3 Effect (E) and significance (S). Q95 is taken over every ID with a valid log2FC and p in the comparison.
-  valid_p <- function(p) is.finite(p) & p > 0 & p <= 1
+  valid_p <- function(p) is.finite(p) & p >= 0 & p <= 1
   q95 <- differential_long %>%
     filter(is.finite(log2FC), valid_p(raw_p_value)) %>%
     group_by(Comparison) %>%
@@ -2130,8 +2133,8 @@ run_candidate_scoring <- function() {
     "S_contribution", paste(signif(SCORE_WEIGHTS[["S"]], 6), "* S"),
     "A_contribution", paste(signif(SCORE_WEIGHTS[["A"]], 6), "* A"),
     "P_contribution", paste(signif(SCORE_WEIGHTS[["P"]], 6), "* P_representation"),
-    "E", "min(|log2FC|, Q95_abs_log2FC) / Q95_abs_log2FC; Q95 over IDs with finite log2FC and 0 < p <= 1 in the comparison; if Q95 = 0 only log2FC = 0 is scored (E = 0)",
-    "S", paste0("min(-log10(P_value), ", P_SCORE_CAP, ") / ", P_SCORE_CAP, "; only 0 < P_value <= 1 is scored"),
+    "E", "min(|log2FC|, Q95_abs_log2FC) / Q95_abs_log2FC; Q95 over IDs with finite log2FC and 0 <= p <= 1 in the comparison; if Q95 = 0 only log2FC = 0 is scored (E = 0)",
+    "S", paste0("min(-log10(P_value), ", P_SCORE_CAP, ") / ", P_SCORE_CAP, "; only 0 <= P_value <= 1 is scored (p = 0 gives S = 1)"),
     "A", "(N_abundance - Rank_abundance) / (N_abundance - 1); A = 1 when N_abundance = 1",
     "P_representation", "largest P_category over the molecule's significant categories; 0 if none",
     "CategoryScore", "(D_rank * S_rank * P_rank)^(1/3), ranks within IPA class and comparison",

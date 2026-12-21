@@ -55,7 +55,7 @@ Only human (`R-HSA-`) entries are used. Provided in
 ## Optional evidence sheets (all workflows)
 
 Molecule-level analysis and candidate scoring run only if **both** sheets are present.
-They are recognised by their layout (sheet names such as `Log_fc_P` or `abundance` are typical but not required).
+They are recognised by their layout (sheet names such as `Log2FC_P` or `abundance` are typical but not required).
 The ID and Name columns may be in either order, and typical headers are accepted
 (e.g. `ID`/`Name`, `PG.ProteinGroups`/`PG.Genes`, `UniProt`/`Gene name`).
 
@@ -63,7 +63,7 @@ The ID and Name columns may be in either order, and typical headers are accepted
 
 | Row | Content |
 |---|---|
-| 1 | `ID`, `Name`, then `log2FC_<comparison>` and `p_value_<comparison>` for each comparison (`<comparison>_log2FC` / `<comparison>_p_value` also accepted) |
+| 1 | `ID`, `Name`, then `Log2FC_<comparison>` and `Pvalue_<comparison>` for each comparison (case-insensitive; `p_value_<comparison>`, `<comparison>_log2FC` and `<comparison>_Pvalue` are also accepted) |
 | 2+ | one molecule per row |
 
 `<comparison>` must match the pathway sheet names exactly.

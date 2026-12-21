@@ -250,16 +250,16 @@ ui <- page_navbar(
         tags$li(strong("Comparison sheets"), " — Use one worksheet per comparison. Name each sheet after the contrast, such as ", tags$code("A_vs_B"), "."),
         tags$li(
           id = "guide-differential-statistics",
-          strong("Differential statistics."), " Use the ", tags$code("Log_fc_P"),
+          strong("Differential statistics."), " Use the ", tags$code("Log2FC_P"),
           " worksheet for all three input modes. Place the column headers in row 1 and keep ",
-          tags$code("PG.ProteinGroups"), " and ", tags$code("PG.Genes"),
+          tags$code("ID"), " and ", tags$code("Name"),
           " exactly as shown in the example. For each comparison, include a pair of columns such as ",
-          tags$code("log2FC_A_vs_B"), " and ", tags$code("p_value_A_vs_B"),
+          tags$code("Log2FC_A_vs_B"), " and ", tags$code("Pvalue_A_vs_B"),
           ". The suffix ", tags$code("A_vs_B"), " must match the corresponding comparison worksheet name exactly."
         ),
-        tags$li(strong("Abundance"), " — In ", tags$code("abundance"), ", put sample group labels in row 1. Put ", tags$code("PG.ProteinGroups"), ", ", tags$code("PG.Genes"), ", and the sample column names in row 2. Enter numeric abundance values from row 3 onward. Leave missing numeric cells blank.")
+        tags$li(strong("Abundance"), " — In ", tags$code("abundance"), ", put sample group labels in row 1. Put ", tags$code("ID"), ", ", tags$code("Name"), ", and the sample column names in row 2. Enter numeric abundance values from row 3 onward. Leave missing numeric cells blank.")
       ),
-      p("PathwayStageR uses the supplied log2FC, p values, and abundance. Missing measurements are left as missing. Blank or zero protein p values do not contribute to the significance score."),
+      p("PathwayStageR uses the supplied log2FC, p values, and abundance. Missing measurements are left as missing. Blank p values, and p values outside 0 to 1, do not contribute to the significance score; a p value of 0 receives the maximum significance score."),
 
       h3("3. Set thresholds and run analysis"),
       tags$ul(
